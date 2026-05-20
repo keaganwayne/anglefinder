@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Angle Quest: Grade 7 Geometry Game</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Game setup">
+        <div>
+          <p class="eyebrow">Grade 7 Geometry</p>
+          <h1>Angle Quest</h1>
+        </div>
+        <div class="setup-grid">
+          <label>
+            Student
+            <input id="studentName" type="text" autocomplete="name" placeholder="Name or team">
+          </label>
+          <label>
+            Round
+            <select id="roundLength">
+              <option value="8">8 questions</option>
+              <option value="12">12 questions</option>
+              <option value="16" selected>16 questions</option>
+              <option value="24">24 questions</option>
+            </select>
+          </label>
+          <button id="startBtn" class="primary-btn" type="button">Start Round</button>
+        </div>
+      </section>
+
+      <section class="score-strip" aria-label="Scoreboard">
+        <div>
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span>Streak</span>
+          <strong id="streak">0</strong>
+        </div>
+        <div>
+          <span>Question</span>
+          <strong id="questionCount">0/16</strong>
+        </div>
+        <div>
+          <span>Accuracy</span>
+          <strong id="accuracy">--</strong>
+        </div>
+      </section>
+
+      <section class="game-grid">
+        <article class="diagram-panel" aria-label="Interactive angle diagram">
+          <div class="diagram-header">
+            <div>
+              <p id="standardTag" class="tag">7.G.B.5</p>
+              <h2 id="diagramTitle">Press Start Round</h2>
+            </div>
+            <button id="animateBtn" class="icon-btn" type="button" title="Replay diagram animation" aria-label="Replay diagram animation">R</button>
+          </div>
+          <svg id="angleSvg" viewBox="0 0 720 500" role="img" aria-labelledby="diagramTitle diagramDesc">
+            <desc id="diagramDesc">An animated angle relationship diagram.</desc>
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z"></path>
+              </marker>
+              <filter id="softGlow" x="-1000" y="-1000" width="3000" height="3000" filterUnits="userSpaceOnUse">
+                <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+                <feMerge>
+                  <feMergeNode in="blur"></feMergeNode>
+                  <feMergeNode in="SourceGraphic"></feMergeNode>
+                </feMerge>
+              </filter>
+            </defs>
+            <g id="diagramLayer"></g>
+          </svg>
+        </article>
+
+        <aside class="challenge-panel" aria-label="Current challenge">
+          <p class="eyebrow">Mission</p>
+          <h2 id="promptTitle">Ready when you are.</h2>
+          <ol class="step-list" aria-label="Answer order">
+            <li id="relationshipStep" class="active"><span>1</span> Pick the angle relationship</li>
+            <li id="measureStep"><span>2</span> Then solve the missing angle</li>
+          </ol>
+          <p id="promptText" class="prompt-text">First choose the relationship. The missing-angle box opens after step 1.</p>
+
+          <div class="answer-block active-step" id="relationshipBlock">
+            <h3>Step 1: Relationship</h3>
+            <div id="choiceGrid" class="choice-grid" role="group" aria-label="Relationship choices"></div>
+          </div>
+
+          <div class="answer-block locked-step" id="measureBlock">
+            <h3>Step 2: Missing angle</h3>
+            <div class="measure-row">
+              <input id="measureInput" type="number" min="0" max="180" step="1" placeholder="degrees">
+              <button id="submitMeasureBtn" type="button">Check</button>
+            </div>
+          </div>
+
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+
+          <div class="control-row">
+            <button id="hintBtn" type="button">Hint</button>
+            <button id="nextBtn" class="primary-btn" type="button" disabled>Next</button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="teacher-panel" aria-label="Teacher tools">
+        <div>
+          <p class="eyebrow">Teacher Tools</p>
+          <h2>Class Results</h2>
+        </div>
+        <div class="teacher-actions">
+          <button id="resetResultsBtn" type="button">Clear Results</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Score</th>
+                <th>Accuracy</th>
+                <th>Round</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <tr><td colspan="5">No completed rounds yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

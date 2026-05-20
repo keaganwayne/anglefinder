@@ -1,0 +1,512 @@
+:root {
+  --ink: #17212b;
+  --muted: #617181;
+  --paper: #f8fbff;
+  --panel: #ffffff;
+  --line: #d8e2ee;
+  --blue: #2368d9;
+  --blue-dark: #17499e;
+  --teal: #0f9b8e;
+  --gold: #d99a16;
+  --red: #c74949;
+  --green: #26805d;
+  --shadow: 0 18px 45px rgba(35, 52, 75, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    linear-gradient(180deg, rgba(35, 104, 217, 0.12), rgba(248, 251, 255, 0) 320px),
+    var(--paper);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 42px;
+  padding: 0 14px;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #9db5d6;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  padding: 8px 10px;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 22px 0 40px;
+}
+
+.topbar,
+.score-strip,
+.diagram-panel,
+.challenge-panel,
+.teacher-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(216, 226, 238, 0.95);
+  box-shadow: var(--shadow);
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr minmax(470px, 0.9fr);
+  gap: 20px;
+  align-items: end;
+  padding: 22px;
+  border-radius: 8px;
+}
+
+.topbar h1,
+.teacher-panel h2,
+.diagram-header h2,
+.challenge-panel h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.topbar h1 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 0.95;
+}
+
+.eyebrow,
+.tag {
+  margin: 0 0 7px;
+  color: var(--blue-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: 1fr 150px 132px;
+  gap: 12px;
+  align-items: end;
+}
+
+.setup-grid label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.primary-btn {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+  font-weight: 800;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--blue-dark);
+}
+
+.score-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin: 16px 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.score-strip div {
+  padding: 15px 18px;
+  background: #fff;
+}
+
+.score-strip span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.score-strip strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.65rem;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.75fr);
+  gap: 16px;
+}
+
+.diagram-panel,
+.challenge-panel,
+.teacher-panel {
+  border-radius: 8px;
+}
+
+.diagram-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 0;
+}
+
+.icon-btn {
+  width: 42px;
+  padding: 0;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+#angleSvg {
+  display: block;
+  width: 100%;
+  min-height: 430px;
+  overflow: visible;
+}
+
+.challenge-panel {
+  padding: 20px;
+}
+
+.prompt-text {
+  min-height: 66px;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+.answer-block {
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.answer-block h3 {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+}
+
+.active-step {
+  border-color: rgba(35, 104, 217, 0.35);
+  box-shadow: inset 4px 0 0 var(--blue);
+}
+
+.locked-step {
+  opacity: 0.62;
+}
+
+.step-list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.step-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.step-list span {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--muted);
+}
+
+.step-list li.active {
+  color: var(--blue-dark);
+}
+
+.step-list li.active span {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.step-list li.done {
+  color: var(--green);
+}
+
+.step-list li.done span {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.choice-grid button {
+  min-height: 48px;
+  padding: 8px;
+  font-size: 0.88rem;
+  font-weight: 760;
+}
+
+.choice-grid button.correct {
+  border-color: var(--green);
+  background: rgba(38, 128, 93, 0.12);
+  color: var(--green);
+}
+
+.choice-grid button.incorrect {
+  border-color: var(--red);
+  background: rgba(199, 73, 73, 0.12);
+  color: var(--red);
+}
+
+.measure-row {
+  display: grid;
+  grid-template-columns: 1fr 90px;
+  gap: 9px;
+}
+
+.feedback {
+  min-height: 74px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f6f9fd;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.feedback.good {
+  border-color: rgba(38, 128, 93, 0.35);
+  background: rgba(38, 128, 93, 0.1);
+  color: #1d6549;
+}
+
+.feedback.warn {
+  border-color: rgba(217, 154, 22, 0.45);
+  background: rgba(217, 154, 22, 0.11);
+  color: #805509;
+}
+
+.feedback.bad {
+  border-color: rgba(199, 73, 73, 0.35);
+  background: rgba(199, 73, 73, 0.1);
+  color: #9d3434;
+}
+
+.control-row,
+.teacher-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.teacher-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 18px;
+}
+
+.table-wrap {
+  grid-column: 1 / -1;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  border-top: 1px solid var(--line);
+  padding: 10px 8px;
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+}
+
+.axis-line {
+  stroke: #233142;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.parallel-line {
+  stroke: #233142;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.transversal {
+  stroke: var(--blue);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.helper-line {
+  stroke: #9fb1c6;
+  stroke-width: 2;
+  stroke-dasharray: 8 9;
+}
+
+.angle-arc {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#softGlow);
+}
+
+.angle-arc.secondary {
+  stroke: var(--teal);
+}
+
+.right-box {
+  fill: rgba(15, 155, 142, 0.15);
+  stroke: var(--teal);
+  stroke-width: 4;
+}
+
+.angle-label,
+.math-label {
+  fill: var(--ink);
+  font-size: 24px;
+  font-weight: 850;
+}
+
+.math-label {
+  font-size: 18px;
+  fill: var(--muted);
+}
+
+.diagram-note {
+  fill: #5d7186;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fade-pop {
+  animation: fadePop 620ms ease both;
+}
+
+.pulse {
+  animation: pulseArc 1000ms ease-in-out infinite alternate;
+}
+
+@keyframes fadePop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseArc {
+  from {
+    stroke-width: 7;
+    opacity: 0.78;
+  }
+  to {
+    stroke-width: 11;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 880px) {
+  .topbar,
+  .game-grid,
+  .teacher-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .score-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #angleSvg {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    width: min(100% - 16px, 1180px);
+    padding-top: 8px;
+  }
+
+  .topbar,
+  .challenge-panel,
+  .teacher-panel {
+    padding: 14px;
+  }
+
+  .score-strip strong {
+    font-size: 1.25rem;
+  }
+
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+}
