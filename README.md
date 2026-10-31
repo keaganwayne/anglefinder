@@ -54,3 +54,7 @@ The gameplay and diagrams here are original, so the app is safe to modify for cl
 - Treat repositories with no license as inspiration only.
 - Use libraries like JSXGraph or CindyJS when you need a larger geometry engine.
 - Avoid copying full lessons or worksheets unless their license clearly allows modification and classroom redistribution.
+
+## Privacy and security
+
+Names or aliases and results are saved in localStorage on the current device. Use aliases and clear results before sharing the device; no server receives the results. See [SECURITY.md](SECURITY.md).

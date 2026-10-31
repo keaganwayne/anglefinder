@@ -530,7 +530,7 @@ function finishRound() {
   renderResults();
   els.promptTitle.textContent = "Round complete";
   els.promptText.textContent = `${student} scored ${state.score} with ${accuracy}% accuracy. Start another round when ready.`;
-  setFeedback("Results saved on this device. This is ready for a local SQL save hook when you connect the backend.", "good");
+  setFeedback("Results saved on this device. Use an alias and clear results before sharing this device.", "good");
   els.nextBtn.disabled = true;
 }
 
